@@ -2,7 +2,7 @@
 // Navigations: network-first so new deploys arrive on the next online launch; cached shell when offline.
 // Same-origin assets (hashed JS/CSS/thumbnails, icons, manifest): cache-first, filled in on first fetch.
 // Google Fonts: stale-while-revalidate so the studio keeps its typography offline.
-const CACHE = 'cds-v4';
+const CACHE = 'cds-v5';
 const SHELL = [
   './',
   './index.html',
@@ -98,28 +98,3 @@ self.addEventListener('fetch', (e) => {
           fetch(req).then((res) => {
             if (res.ok) {
               const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy));
-            }
-            return res;
-          }),
-      ),
-    );
-    return;
-  }
-
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(
-      caches.open(CACHE).then((c) =>
-        c.match(req).then((hit) => {
-          const net = fetch(req)
-            .then((res) => {
-              if (res.ok || res.type === 'opaque') c.put(req, res.clone());
-              return res;
-            })
-            .catch(() => hit);
-          return hit || net;
-        }),
-      ),
-    );
-  }
-});
