@@ -2,7 +2,7 @@
 // Navigations: network-first so new deploys arrive on the next online launch; cached shell when offline.
 // Same-origin assets (hashed JS/CSS/thumbnails, icons, manifest): cache-first, filled in on first fetch.
 // Google Fonts: stale-while-revalidate so the studio keeps its typography offline.
-const CACHE = 'cds-v1';
+const CACHE = 'cds-v2';
 const SHELL = [
   './',
   './index.html',
